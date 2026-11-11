@@ -1,0 +1,68 @@
+'use client';
+import Link from 'next/link';
+import { useState } from 'react';
+import Icon from './Icon';
+import { Avatar, Logo } from './ui';
+import { MOSQUE } from '@/lib/data';
+import { useSession } from '@/lib/useSession';
+import { clearSession } from '@/lib/session';
+
+export default function Navbar({ active = 'tracking' }) {
+  const session = useSession();
+  const [open, setOpen] = useState(false);
+  const [menu, setMenu] = useState(false);
+
+  const links = [
+    { key: 'tracking', href: '/#animals', label: 'Live tracking' },
+    { key: 'about', href: '/#about', label: 'About' },
+  ];
+  if (session) links.push({ key: 'mine', href: '/dashboard', label: 'My animals' });
+
+  return (
+    <header className="nav">
+      <div className="nav__inner container">
+        <Link href="/" className="nav__brand" aria-label="Quartal home">
+          <Logo sub={MOSQUE} />
+        </Link>
+
+        <nav className={`nav__links ${open ? 'is-open' : ''}`} aria-label="Main">
+          {links.map(l => (
+            <Link key={l.key} href={l.href} className={`nav__link ${active === l.key ? 'is-active' : ''}`} onClick={() => setOpen(false)}>
+              {l.label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="nav__actions">
+          {session ? (
+            <div className="account">
+              <button className="account__btn" onClick={() => setMenu(m => !m)} aria-expanded={menu}>
+                <Avatar name={session.name} />
+                <span className="account__name">{session.name}</span>
+                <Icon name="chevronDown" size={16} />
+              </button>
+              {menu && (
+                <div className="account__menu" role="menu">
+                  <Link href="/dashboard" role="menuitem" onClick={() => setMenu(false)}>My animals</Link>
+                  <button role="menuitem" onClick={() => { clearSession(); setMenu(false); window.location.href = '/'; }}>
+                    <Icon name="logout" size={16} /> Log out
+                  </button>
+                </div>
+              )}
+            </div>
+          ) : session === null ? (
+            <>
+              <Link href="/login" className="btn btn--ghost">Log in</Link>
+              <Link href="/register" className="btn btn--primary">Register</Link>
+            </>
+          ) : (
+            <span className="nav__placeholder" />
+          )}
+          <button className="nav__toggle" onClick={() => setOpen(o => !o)} aria-label="Toggle menu">
+            <Icon name={open ? 'x' : 'menu'} size={22} />
+          </button>
+        </div>
+      </div>
+    </header>
+  );
+}
