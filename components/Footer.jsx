@@ -3,9 +3,9 @@ import { Logo } from './ui';
 import { MOSQUE } from '@/lib/data';
 
 const COLS = [
-  ['Explore', [['Live tracking', '/#animals'], ['About qurban', '/#about']]],
-  ['Account', [['Log in', '/login'], ['Register', '/register'], ['My animals', '/dashboard']]],
-  ['Committee', [['Field portal (/panit)', '/panit'], ['Event scanner (/acara)', '/acara']]],
+  ['Explore', [['Qurban tracking', '/#animals'], ['About qurban', '/#about'], ['My animals', '/dashboard']]],
+  ['Halal monitor', [['Slaughterhouses', '/halal#sites'], ['Verify a batch', '/halal#verify'], ['What we check', '/halal#checklist']]],
+  ['Committee', [['Field portal (/panit)', '/panit'], ['Event scanner (/acara)', '/acara'], ['Inspector portal', '/halal/inspeksi']]],
 ];
 
 export default function Footer() {
@@ -17,7 +17,7 @@ export default function Footer() {
           <div className="footer__top">
             <div className="footer__brand">
               <Logo onDark sub="Qurban Digital" />
-              <p>A transparent, real-time qurban tracking platform for {MOSQUE}. Every stage documented, every shohibul informed.</p>
+              <p>Real-time qurban tracking for {MOSQUE} during Idul Adha, and year-round halal monitoring for partner slaughterhouses.</p>
             </div>
             <div className="footer__cols">
               {COLS.map(([title, items]) => (

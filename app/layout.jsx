@@ -5,7 +5,7 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'sw
 
 export const metadata = {
   title: { default: 'Quartal — Qurban Digital', template: '%s · Quartal' },
-  description: 'Real-time qurban tracking for Masjid Al-Mustadam: 7 processing stages, photo & video evidence, and instant notifications.',
+  description: 'Real-time qurban tracking for Masjid Al-Mustadam, plus year-round halal slaughter monitoring: compliance scores, inspector checklists and public batch verification.',
 };
 
 export const viewport = {

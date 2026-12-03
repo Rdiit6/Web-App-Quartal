@@ -4,6 +4,7 @@ import Footer from '@/components/Footer';
 import StatsBento from '@/components/StatsBento';
 import AnimalExplorer from '@/components/AnimalExplorer';
 import Icon from '@/components/Icon';
+import SeasonBanner from '@/components/SeasonBanner';
 import { Chip, IconTile } from '@/components/ui';
 import { EVENT, MOSQUE, REFERENCES } from '@/lib/data';
 import { getAnimals, getStats } from '@/lib/repository';
@@ -14,6 +15,7 @@ const FEATURES = [
   ['activity', 'Live 7-stage tracking', 'Arrival to Completed, each stage time-stamped.'],
   ['camera', 'Documented evidence', 'Photos and videos for every completed stage.'],
   ['bell', 'Instant notifications', 'Get a browser push when your animal moves on.'],
+  ['shield', 'Halal check on every slaughter', 'The same 10-point checklist our Halal Monitor uses for slaughterhouses all year.'],
 ];
 
 export default async function HomePage() {
@@ -24,6 +26,7 @@ export default async function HomePage() {
     <div className="page page--home">
       <Navbar active="tracking" />
       <main>
+        <SeasonBanner />
         <section className="hero container">
           <div className="hero__text">
             <Chip tone="success" dot large>Live · {EVENT} · {MOSQUE}</Chip>

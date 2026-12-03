@@ -8,6 +8,8 @@ import StageTimeline from '@/components/StageTimeline';
 import { Avatar, Chip, IconTile, Placeholder, stageTone } from '@/components/ui';
 import { LOCATIONS, MOSQUE, STAGES } from '@/lib/data';
 import { getAnimal, getAnimals } from '@/lib/repository';
+import { getQurbanHalalCheck } from '@/lib/halal-repository';
+import { CheckpointResults } from '@/components/halal/parts';
 
 export const revalidate = 60;
 
@@ -25,6 +27,7 @@ export default async function AnimalDetailPage({ params }) {
   const { id } = await params;
   const a = await getAnimal(id);
   if (!a) notFound();
+  const halal = await getQurbanHalalCheck(a);
 
   const loc = LOCATIONS[a.location];
   const fileCount = a.media.reduce((s, m) => s + m.items.length, 0);
@@ -113,6 +116,22 @@ export default async function AnimalDetailPage({ params }) {
                 <div><dt>Type</dt><dd>{a.type}</dd></div>
                 <div><dt>Slaughter location</dt><dd>{a.location}</dd></div>
               </dl>
+            </section>
+
+            <section className="card glass">
+              <div className="row row--between">
+                <h2 className="h3">Halal slaughter check</h2>
+                {halal ? <Chip tone="success" icon="shield">Verified</Chip> : <Chip icon="clock">Pending</Chip>}
+              </div>
+              {halal ? (
+                <>
+                  <span className="caption muted">Checked at {halal.time} WIB · slaughtered by {halal.slaughterer.name} (Juleha {halal.slaughterer.juleha})</span>
+                  <CheckpointResults results={halal.results} compact />
+                </>
+              ) : (
+                <span className="small muted">The 10 halal control points are checked when this animal reaches Stage 2 · Slaughtering.</span>
+              )}
+              <Link href="/halal#checklist" className="link small">About the checklist <Icon name="arrowRight" size={14} /></Link>
             </section>
 
             <section className="card glass">

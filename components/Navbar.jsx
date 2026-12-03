@@ -13,7 +13,8 @@ export default function Navbar({ active = 'tracking' }) {
   const [menu, setMenu] = useState(false);
 
   const links = [
-    { key: 'tracking', href: '/#animals', label: 'Live tracking' },
+    { key: 'tracking', href: '/#animals', label: 'Qurban tracking' },
+    { key: 'halal', href: '/halal', label: 'Halal monitor' },
     { key: 'about', href: '/#about', label: 'About' },
   ];
   if (session) links.push({ key: 'mine', href: '/dashboard', label: 'My animals' });
