@@ -3,7 +3,8 @@ import { Logo } from './ui';
 import { MOSQUE } from '@/lib/data';
 
 const COLS = [
-  ['Explore', [['Qurban tracking', '/#animals'], ['About qurban', '/#about'], ['My animals', '/dashboard']]],
+  ['Explore', [['Qurban tracking', '/#animals'], ['About qurban', '/#about']]],
+  ['Account', [['Log in', '/login'], ['Register', '/register'], ['My animals', '/dashboard']]],
   ['Halal monitor', [['Slaughterhouses', '/halal#sites'], ['Verify a batch', '/halal#verify'], ['What we check', '/halal#checklist']]],
   ['Committee', [['Field portal (/panit)', '/panit'], ['Event scanner (/acara)', '/acara'], ['Inspector portal', '/halal/inspeksi']]],
 ];

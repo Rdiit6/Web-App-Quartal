@@ -231,7 +231,7 @@ ul, ol { padding: 0; list-style: none; }
 .footer__brand { max-width: 360px; display: flex; flex-direction: column; gap: 16px; }
 .footer__brand p { font-size: 14px; line-height: 20px; color: var(--on-dark-muted); }
 .footer__cols { display: flex; gap: 24px; flex-wrap: wrap; }
-.footer__col { width: 200px; display: flex; flex-direction: column; gap: 12px; font-size: 14px; }
+.footer__col { width: 160px; display: flex; flex-direction: column; gap: 12px; font-size: 14px; }
 .footer__col .overline { color: var(--on-dark-muted); }
 .footer__col a:hover { text-decoration: underline; }
 .footer__bottom { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--dark-soft); font-size: 12px; color: var(--on-dark-muted); }
